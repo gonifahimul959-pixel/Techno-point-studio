@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Apex Catalog Studio — Techno Point Product Control Panel</title>
+  <style>
+    :root {
+      --bg: #06080D;
+      --panel: #0F1420;
+      --panel-elevated: #161E2E;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cobalt: #2563EB;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #EF4444;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 8, 13, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cobalt), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+    .brand strong { display: block; font-size: 16px; letter-spacing: 0.04em; }
+    .brand span { display: block; font-size: 11px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--cobalt), #1D4ED8); color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0891B2); color: #041019; }
+    .btn-ghost { background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--cyan); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 24px 22px 64px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi-card span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-card strong { font-size: 24px; font-weight: 800; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .editor-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-stack { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan); }
+    .field textarea { min-height: 68px; resize: vertical; }
+
+    .photo-box {
+      background: var(--bg);
+      border: 1px dashed rgba(6, 182, 212, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .photo-preview-wrap {
+      height: 150px;
+      border-radius: 9px;
+      background: #0B101B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+      cursor: pointer;
+    }
+
+    .catalog-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .filter-bar input {
+      flex: 1;
+      min-width: 200px;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #fff;
+      padding: 0 12px;
+      font-size: 13.5px;
+    }
+    .filter-bar select {
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #fff;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .product-list { display: grid; gap: 12px; }
+
+    .prod-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .prod-row.editing { border-color: var(--cyan); background: rgba(6, 182, 212, 0.06); }
+
+    .thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: #121827;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.2);
+      color: #93C5FD;
+    }
+    .tag-feat { background: rgba(6, 182, 212, 0.2); color: #67E8F9; }
+    .tag-out { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+
+    .stock-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+    .stock-stepper button { color: #fff; font-weight: 800; width: 22px; height: 24px; }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel-elevated);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor-card { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .prod-row { grid-template-columns: 64px 1fr; }
+      .row-actions { grid-column: 1 / -1; justify-content: flex-start; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">AX</div>
+        <div>
+          <strong>APEX CATALOG STUDIO</strong>
+          <span id="syncStatusText">Connecting to Firestore (techno-point-d24fc)...</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="seedDefaultsBtn">Seed Default Catalog</button>
+        <button class="btn btn-ghost" id="exportJsonBtn">Export JSON</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <a href="index.html" target="_blank" class="btn btn-primary">Preview Live Store ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="workspace">
+      <section class="editor-card">
+        <div class="editor-head">
+          <strong style="font-size:15.5px;" id="formModeTitle">+ Add New Product</strong>
+          <button class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:12px;" id="resetFormBtn">Clear / New</button>
+        </div>
+
+        <form id="productForm" class="form-stack">
+          <input type="hidden" id="prodId" />
+
+          <div class="field">
+            <label for="prodName">Product Title *</label>
+            <input type="text" id="prodName" placeholder="e.g. ASUS ROG Strix RTX 5090 OC Edition" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="prodCategory">Category *</label>
+              <select id="prodCategory">
+                <option value="Prebuilt PCs">Prebuilt PCs</option>
+                <option value="Laptops">Laptops</option>
+                <option value="Components">Components</option>
+                <option value="Printers & Scanners">Printers &amp; Scanners</option>
+                <option value="CCTV & Security">CCTV &amp; Security</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prodBadge">Highlight Badge</label>
+              <input type="text" id="prodBadge" placeholder="e.g. RTX 5090 FLAGSHIP" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="prodPrice">Selling Price (₹) *</label>
+              <input type="number" id="prodPrice" min="1" step="1" placeholder="184990" required />
+            </div>
+            <div class="field">
+              <label for="prodMrp">MRP / Strikethrough (₹)</label>
+              <input type="number" id="prodMrp" min="0" step="1" placeholder="204990" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="prodStock">Stock Quantity *</label>
+              <input type="number" id="prodStock" min="0" step="1" value="5" required />
+            </div>
+            <div class="field">
+              <label for="prodSvgKey">Fallback Vector Icon</label>
+              <select id="prodSvgKey">
+                <option value="rigDark">PC Tower (Obsidian)</option>
+                <option value="rigWhite">PC Tower (Studio White)</option>
+                <option value="laptop">Gaming / Pro Laptop</option>
+                <option value="gpu">Graphics Card (GPU)</option>
+                <option value="printer">Printer / Scanner</option>
+                <option value="cctv">CCTV Camera Kit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Product Photo (Upload File or Paste Image URL)</label>
+            <div class="photo-box">
+              <div class="photo-preview-wrap" id="photoPreviewWrap">
+                <span style="font-size:12px;color:var(--muted);">No photo uploaded (uses vector art)</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label class="btn btn-cyan" style="flex:1;min-height:36px;font-size:12.5px;cursor:pointer;">
+                  Upload Photo
+                  <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-ghost" style="min-height:36px;font-size:12.5px;" id="clearPhotoBtn">Remove Photo</button>
+              </div>
+              <input type="url" id="prodImageUrl" placeholder="Or paste direct image URL (https://...)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prodSpecs">Key Specifications *</label>
+            <textarea id="prodSpecs" placeholder="Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="prodVariants">Variant Options (Comma Separated)</label>
+            <input type="text" id="prodVariants" placeholder="e.g. 32GB / 2TB, 64GB / 4TB (+₹24k)" />
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="prodFeatured" />
+            <span>Feature in Hero Showcase Tabs on Storefront</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="saveProductBtn" style="width:100%;margin-top:4px;">
+            Save &amp; Publish to Storefront
+          </button>
+        </form>
+      </section>
+
+      <section class="catalog-panel">
+        <div class="filter-bar">
+          <input type="search" id="searchProductsInput" placeholder="Search products by name, specs, or ID..." />
+          <select id="filterCatSelect">
+            <option value="All">All Categories</option>
+            <option value="Prebuilt PCs">Prebuilt PCs</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Components">Components</option>
+            <option value="Printers & Scanners">Printers &amp; Scanners</option>
+            <option value="CCTV & Security">CCTV &amp; Security</option>
+          </select>
+        </div>
+
+        <div class="product-list" id="studioProductList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      updateDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBeOE9XHyNdmc-u2Tdvewca12lvEzhXaRc",
+      authDomain: "techno-point-d24fc.firebaseapp.com",
+      projectId: "techno-point-d24fc",
+      storageBucket: "techno-point-d24fc.firebasestorage.app",
+      messagingSenderId: "1015975457808",
+      appId: "1:1015975457808:web:489cd226735dee6ff84695"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const fmt = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+
+    const DEFAULT_PRODUCTS = [
+      { id: "rig-5090", name: "Techno Founders RTX 5090 Obsidian", category: "Prebuilt PCs", price: 349990, mrp: 389990, stock: 3, badge: "RTX 5090 FLAGSHIP", featured: true, svgKey: "rigDark", imageUrl: "", specs: "Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe", variants: ["64GB / 4TB", "128GB / 8TB (+₹45k)"] },
+      { id: "rig-valkyrie", name: "Techno Valkyrie RTX 4080 Super White", category: "Prebuilt PCs", price: 184990, mrp: 204990, stock: 4, badge: "STUDIO WHITE", featured: true, svgKey: "rigWhite", imageUrl: "", specs: "Ryzen 7 7800X3D • RTX 4080 Super 16GB • 32GB DDR5 • 2TB Gen4 NVMe", variants: ["32GB / 2TB", "64GB / 4TB (+₹24k)"] },
+      { id: "rig-titan", name: "Techno Titan RTX 4070 Super Esports", category: "Prebuilt PCs", price: 118990, mrp: 131990, stock: 8, badge: "BESTSELLER", featured: true, svgKey: "rigDark", imageUrl: "", specs: "Ryzen 5 7600X • RTX 4070 Super 12GB • 32GB DDR5 • 1TB Gen4 NVMe", variants: ["1TB NVMe", "2TB NVMe (+₹7k)"] },
+      { id: "lap-rog-g16", name: "ASUS ROG Strix G16 (2026) RTX 4070", category: "Laptops", price: 139990, mrp: 158990, stock: 5, badge: "240HZ NEBULA", featured: false, svgKey: "laptop", imageUrl: "", specs: "Intel Core i9-14900HX • RTX 4070 8GB • 16GB DDR5 • 1TB SSD", variants: ["16GB RAM", "32GB RAM (+₹8k)"] },
+      { id: "lap-lenovo-loq", name: "Lenovo LOQ 15 Gen 9 RTX 4060 Gaming", category: "Laptops", price: 84990, mrp: 98990, stock: 9, badge: "STUDENT DEAL", featured: false, svgKey: "laptop", imageUrl: "", specs: "Ryzen 7 7435HS • RTX 4060 8GB (115W) • 24GB DDR5 • 512GB SSD", variants: ["512GB SSD", "1TB SSD (+₹4.5k)"] },
+      { id: "prt-epson-l3250", name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers & Scanners", price: 14490, mrp: 17999, stock: 14, badge: "INK TANK", featured: false, svgKey: "printer", imageUrl: "", specs: "Print, Scan, Copy • Wireless Direct • Ultra-Low 9 Paise/Page Cost", variants: ["Standard Ink Set", "Extra Black Bottle (+₹450)"] },
+      { id: "gpu-rtx4070s", name: "ASUS Dual GeForce RTX 4070 Super OC 12GB", category: "Components", price: 61990, mrp: 69500, stock: 7, badge: "DLSS 3.5", featured: false, svgKey: "gpu", imageUrl: "", specs: "12GB GDDR6X • Axial-Tech Fans • 2.56-Slot Design • 3-Yr Warranty", variants: ["12GB OC Edition"] },
+      { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Security", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, svgKey: "cctv", imageUrl: "", specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: ["4-Cam Kit (1TB)", "8-Cam Kit (2TB) (+₹9.5k)"] }
+    ];
+
+    let products = [];
+    let editingId = "";
+    let currentPhotoData = "";
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function updatePhotoPreview(src) {
+      currentPhotoData = src || "";
+      const wrap = document.getElementById("photoPreviewWrap");
+      if (currentPhotoData) {
+        wrap.innerHTML = `<img src="${currentPhotoData}" alt="Product Preview" />`;
+      } else {
+        wrap.innerHTML = `<span style="font-size:12px;color:var(--muted);">No photo uploaded (uses vector art)</span>`;
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 720;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/webp", 0.82));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetForm() {
+      editingId = "";
+      document.getElementById("productForm").reset();
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodStock").value = 5;
+      document.getElementById("formModeTitle").textContent = "+ Add New Product";
+      document.getElementById("saveProductBtn").textContent = "Save & Publish to Storefront";
+      updatePhotoPreview("");
+      renderList();
+    }
+
+    function loadProductIntoForm(prod) {
+      editingId = prod.id;
+      document.getElementById("prodId").value = prod.id;
+      document.getElementById("prodName").value = prod.name || "";
+      document.getElementById("prodCategory").value = prod.category || "Prebuilt PCs";
+      document.getElementById("prodBadge").value = prod.badge || "";
+      document.getElementById("prodPrice").value = prod.price || 0;
+      document.getElementById("prodMrp").value = prod.mrp || "";
+      document.getElementById("prodStock").value = prod.stock ?? 0;
+      document.getElementById("prodSvgKey").value = prod.svgKey || "rigDark";
+      document.getElementById("prodSpecs").value = prod.specs || "";
+      document.getElementById("prodVariants").value = (prod.variants || []).join(", ");
+      document.getElementById("prodFeatured").checked = Boolean(prod.featured);
+
+      const imgVal = prod.imageUrl || "";
+      document.getElementById("prodImageUrl").value = imgVal.startsWith("data:") ? "" : imgVal;
+      updatePhotoPreview(imgVal);
+
+      document.getElementById("formModeTitle").textContent = `Editing: ${prod.name}`;
+      document.getElementById("saveProductBtn").textContent = "Update Product Live";
+      renderList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderKPIs() {
+      const totalItems = products.length;
+      const inStock = products.filter((p) => (p.stock || 0) > 0).length;
+      const outStock = totalItems - inStock;
+      const invValue = products.reduce((sum, p) => sum + (Number(p.price) || 0) * (Number(p.stock) || 0), 0);
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><span>Live Catalog Products</span><strong style="color:var(--cyan);">${totalItems}</strong></div>
+        <div class="kpi-card"><span>In-Stock SKUs</span><strong style="color:var(--emerald);">${inStock}</strong></div>
+        <div class="kpi-card"><span>Out of Stock</span><strong style="color:var(--rose);">${outStock}</strong></div>
+        <div class="kpi-card"><span>Total Inventory Value</span><strong>${fmt(invValue)}</strong></div>
+      `;
+    }
+
+    function renderList() {
+      renderKPIs();
+      const q = document.getElementById("searchProductsInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCatSelect").value;
+
+      let filtered = [...products];
+      if (cat !== "All") filtered = filtered.filter((p) => p.category === cat);
+      if (q) {
+        filtered = filtered.filter((p) =>
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.specs || "").toLowerCase().includes(q) ||
+          (p.id || "").toLowerCase().includes(q)
+        );
+      }
+
+      const listEl = document.getElementById("studioProductList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted);">No products match your filter. Click <strong>Seed Default Catalog</strong> above or add a new product on the left.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => `
+        <article class="prod-row ${editingId === p.id ? "editing" : ""}">
+          <div class="thumb">
+            ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" />` : `<span>${(p.svgKey || "SVG").toUpperCase()}</span>`}
+          </div>
+
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="tag">${p.category}</span>
+              ${p.featured ? `<span class="tag tag-feat">HERO FEATURED</span>` : ""}
+              ${(p.stock || 0) <= 0 ? `<span class="tag tag-out">SOLD OUT</span>` : ""}
+              <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">#${p.id}</span>
+            </div>
+            <div style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+            <div style="font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.specs}</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;">
+              <strong style="color:var(--cyan);font-size:15px;">${fmt(p.price)}</strong>
+              ${p.mrp > p.price ? `<span style="font-size:12px;color:var(--muted);text-decoration:line-through;">${fmt(p.mrp)}</span>` : ""}
+              <div class="stock-stepper">
+                <button type="button" data-act="stock" data-id="${p.id}" data-delta="-1">−</button>
+                <span style="font-size:12px;font-weight:700;">Stock: ${p.stock ?? 0}</span>
+                <button type="button" data-act="stock" data-id="${p.id}" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button type="button" class="btn btn-ghost" data-act="edit" data-id="${p.id}">Edit</button>
+            <button type="button" class="btn btn-ghost" data-act="clone" data-id="${p.id}">Duplicate</button>
+            <button type="button" class="btn btn-danger" data-act="delete" data-id="${p.id}">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      document.getElementById("syncStatusText").textContent = "Live Firestore Sync Active • techno-point-d24fc";
+      products = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      renderList();
+    }, (err) => {
+      document.getElementById("syncStatusText").textContent = "Firestore Rules Error — Publish /products rules";
+      toast("Firestore error: " + err.message);
+    });
+
+    document.getElementById("photoFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        document.getElementById("prodImageUrl").value = "";
+        updatePhotoPreview(compressed);
+        toast("Photo compressed & ready to publish");
+      } catch (err) {
+        toast("Could not read image file");
+      }
+    });
+
+    document.getElementById("prodImageUrl").addEventListener("input", (e) => {
+      updatePhotoPreview(e.target.value.trim());
+    });
+
+    document.getElementById("clearPhotoBtn").addEventListener("click", () => {
+      document.getElementById("photoFileInput").value = "";
+      document.getElementById("prodImageUrl").value = "";
+      updatePhotoPreview("");
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveProductBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Publishing...";
+
+      const id = editingId || ("prod-" + Date.now());
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const badge = document.getElementById("prodBadge").value.trim() || category.toUpperCase();
+      const price = Math.max(1, Number(document.getElementById("prodPrice").value) || 0);
+      const mrp = Math.max(0, Number(document.getElementById("prodMrp").value) || 0);
+      const stock = Math.max(0, Number(document.getElementById("prodStock").value) || 0);
+      const svgKey = document.getElementById("prodSvgKey").value;
+      const specs = document.getElementById("prodSpecs").value.trim();
+      const variants = document.getElementById("prodVariants").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const featured = document.getElementById("prodFeatured").checked;
+      const imageUrl = currentPhotoData || document.getElementById("prodImageUrl").value.trim();
+
+      const payload = {
+        id,
+        name,
+        category,
+        badge,
+        price,
+        mrp,
+        stock,
+        svgKey,
+        imageUrl,
+        specs,
+        variants,
+        featured,
+        updatedAt: Date.now()
+      };
+
+      try {
+        await setDoc(doc(db, "products", id), payload);
+        toast(editingId ? `Updated "${name}"` : `Published "${name}" to storefront`);
+        resetForm();
+      } catch (err) {
+        toast("Save failed: " + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId ? "Update Product Live" : "Save & Publish to Storefront";
+      }
+    });
+
+    document.getElementById("studioProductList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+
+      if (btn.dataset.act === "edit") {
+        loadProductIntoForm(prod);
+      } else if (btn.dataset.act === "stock") {
+        const nextStock = Math.max(0, (Number(prod.stock) || 0) + Number(btn.dataset.delta));
+        await updateDoc(doc(db, "products", id), { stock: nextStock, updatedAt: Date.now() });
+        toast(`${prod.name} stock → ${nextStock}`);
+      } else if (btn.dataset.act === "clone") {
+        const copyId = "prod-" + Date.now();
+        await setDoc(doc(db, "products", copyId), {
+          ...prod,
+          id: copyId,
+          name: prod.name + " (Copy)",
+          updatedAt: Date.now()
+        });
+        toast("Product duplicated");
+      } else if (btn.dataset.act === "delete") {
+        if (!confirm(`Delete "${prod.name}" permanently from the storefront?`)) return;
+        await deleteDoc(doc(db, "products", id));
+        if (editingId === id) resetForm();
+        toast(`Deleted "${prod.name}"`);
+      }
+    });
+
+    document.getElementById("seedDefaultsBtn").addEventListener("click", async () => {
+      for (const item of DEFAULT_PRODUCTS) {
+        await setDoc(doc(db, "products", item.id), { ...item, updatedAt: Date.now() });
+      }
+      toast("Seeded 8 default products to Firestore");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `technopoint-catalog-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed)) throw new Error("Expected JSON array");
+        for (const item of parsed) {
+          if (item && item.id && item.name) {
+            await setDoc(doc(db, "products", item.id), { ...item, updatedAt: Date.now() });
+          }
+        }
+        toast(`Imported ${parsed.length} products`);
+      } catch (err) {
+        toast("Import error: " + err.message);
+      }
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", resetForm);
+    document.getElementById("searchProductsInput").addEventListener("input", renderList);
+    document.getElementById("filterCatSelect").addEventListener("change", renderList);
+  </script>
+</body>
+</html>
