@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Techno Point Catalog Studio — Techno Point Guwahati</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --panel: #FFFFFF;
+      --panel-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --text: #0F172A;
+      --text-2: #334155;
+      --muted: #64748B;
+      --navy: #0F172A;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --red-soft: #FEF2F2;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    button, input, select, textarea { font-family: inherit; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Auth Lock Screen */
+    .auth-gate {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1E293B 0%, #0F172A 72%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: 14px;
+      padding: 28px 24px;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+    }
+    .auth-field { margin-bottom: 14px; }
+    .auth-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-2);
+      margin-bottom: 5px;
+    }
+    .auth-field input {
+      width: 100%;
+      height: 42px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0 13px;
+      font-size: 14px;
+      outline: none;
+    }
+    .auth-field input:focus { border-color: var(--red); background: #FFFFFF; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      padding: 13px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #FFFFFF;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .brand strong { display: block; font-size: 15.5px; font-weight: 900; color: var(--navy); letter-spacing: -0.01em; }
+    .brand span { display: block; font-size: 10.5px; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .mode-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mode-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.16s;
+    }
+    .btn-primary { background: linear-gradient(135deg, #EF4444, #B91C1C); color: #FFFFFF; }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-dark { background: var(--navy); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-ghost { background: #FFFFFF; border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .btn-danger { background: var(--red-soft); border: 1px solid #FECACA; color: var(--red); }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; min-width: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+    .kpi-card span { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kpi-card strong { font-size: 22px; font-weight: 900; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+    .editor-card, .list-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .editor-card { position: sticky; top: 82px; }
+
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .form-stack { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .field { min-width: 0; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-2);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 40px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); background: #FFFFFF; }
+    .field textarea { min-height: 66px; resize: vertical; }
+
+    .photo-box {
+      background: var(--panel-alt);
+      border: 1px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .angles-preview-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .angle-slot {
+      height: 82px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .angle-slot img { width: 100%; height: 100%; object-fit: contain; }
+
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter-bar input { flex: 1; min-width: 180px; height: 40px; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 0 12px; font-size: 13px; }
+    .filter-bar select { height: 40px; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 0 12px; font-size: 13px; }
+
+    .items-stack { display: grid; gap: 12px; }
+    .item-row {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .item-row.low-stock { border-left: 4px solid var(--amber); background: var(--amber-soft); }
+    .item-row.editing { border-color: var(--red); background: var(--red-soft); }
+    .item-main { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; min-width: 0; }
+    .item-main > div { min-width: 0; }
+
+    .thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+    .tag-feat { background: #E2E8F0; color: var(--navy); }
+    .tag-deal { background: var(--red-soft); color: var(--red); border: 1px solid #FECACA; }
+    .tag-low { background: var(--amber-soft); color: #B45309; border: 1px solid #FDE68A; }
+    .tag-out { background: var(--red-soft); color: var(--red); border: 1px solid #FECACA; }
+
+    .stock-stepper { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 2px 6px; }
+    .stock-stepper button { color: var(--text); font-weight: 800; width: 22px; height: 24px; }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .parts-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; background: #FFFFFF; }
+    .parts-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .parts-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      text-align: left;
+    }
+    .parts-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    .parts-table tr:last-child td { border-bottom: none; }
+    .parts-table tr.editing td { background: var(--red-soft); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      border-left: 4px solid var(--red);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor-card { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SECURE LOGIN GATE -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <div class="brand-icon">TP</div>
+        <div>
+          <strong style="display:block;font-size:16px;font-weight:900;">TECHNO POINT CATALOG STUDIO</strong>
+          <span style="font-size:11px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Authorized Catalog Sign-In</span>
+        </div>
+      </div>
+
+      <form id="studioLoginForm">
+        <div class="auth-field">
+          <label for="studioEmail">Admin Email</label>
+          <input type="email" id="studioEmail" placeholder="technopointghy@gmail.com" required autocomplete="username" />
+        </div>
+        <div class="auth-field">
+          <label for="studioPassword">Password</label>
+          <input type="password" id="studioPassword" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <div id="studioLoginError" style="font-size:12.5px;color:var(--red);font-weight:700;margin-bottom:12px;min-height:18px;"></div>
+        <button type="submit" class="btn btn-primary" id="studioLoginBtn" style="width:100%;min-height:42px;">Unlock Catalog Studio</button>
+      </form>
+
+      <div style="margin-top:14px;text-align:center;">
+        <a href="index.html" style="font-size:12.5px;color:var(--muted);font-weight:600;">← Return to Techno Point Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROTECTED STUDIO APP -->
+  <div id="protectedStudioApp" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">TP</div>
+          <div>
+            <strong>TECHNO POINT CATALOG STUDIO</strong>
+            <span id="syncStatusText">Connecting to Firestore...</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-ghost" id="seedProductsBtn">Seed Store Products</button>
+          <button class="btn btn-ghost" id="exportJsonBtn">Export JSON</button>
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+          </label>
+          <a href="admin.html" class="btn btn-ghost">Order Desk</a>
+          <a href="index.html" target="_blank" class="btn btn-primary">Storefront ↗</a>
+          <button class="btn btn-danger" id="studioSignOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="tabStoreProducts">Storefront Products</button>
+        <button class="mode-btn" id="tabBuilderParts">Custom Built Components</button>
+      </div>
+
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- VIEW 1: STOREFRONT PRODUCTS -->
+      <div class="workspace" id="storeProductsView">
+        <section class="editor-card">
+          <div class="editor-head">
+            <strong style="font-size:15px;" id="prodFormTitle">+ Add Store Product</strong>
+            <button class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:12px;" id="resetProdFormBtn">Clear</button>
+          </div>
+
+          <form id="productForm" class="form-stack">
+            <input type="hidden" id="prodId" />
+
+            <div class="field">
+              <label for="prodName">Product Title *</label>
+              <input type="text" id="prodName" placeholder="e.g. Acer Nitro V 16 RTX 4060" required />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="prodCategory">Main Category *</label>
+                <select id="prodCategory"></select>
+              </div>
+              <div class="field">
+                <label for="prodSubCategory">Subdivision *</label>
+                <select id="prodSubCategory"></select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="prodBrand">Brand *</label>
+                <select id="prodBrand"></select>
+              </div>
+              <div class="field">
+                <label for="prodBadge">Highlight Tag</label>
+                <input type="text" id="prodBadge" placeholder="e.g. GAMING / BESTSELLER" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="prodPrice">Selling Price (₹) *</label>
+                <input type="number" id="prodPrice" min="1" step="1" placeholder="82990" required />
+              </div>
+              <div class="field">
+                <label for="prodMrp">MRP (₹)</label>
+                <input type="number" id="prodMrp" min="0" step="1" placeholder="96990" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="prodStock">Stock Qty *</label>
+                <input type="number" id="prodStock" min="0" step="1" value="5" required />
+              </div>
+              <div class="field">
+                <label for="prodSvgKey">Fallback Icon</label>
+                <select id="prodSvgKey">
+                  <option value="rigDark">PC Tower (Obsidian)</option>
+                  <option value="rigWhite">PC Tower (Studio White)</option>
+                  <option value="laptop">Laptop</option>
+                  <option value="gpu">Hardware / RAM / SSD / GPU</option>
+                  <option value="printer">Printer</option>
+                  <option value="cctv">CCTV Kit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Multi-Angle Gallery (Up to 3 Angles)</label>
+              <div class="photo-box">
+                <div class="angles-preview-row" id="anglesPreviewRow"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <label class="btn btn-dark" style="flex:1;min-height:36px;font-size:12px;cursor:pointer;">
+                    Add Angle Photo (1–3)
+                    <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;" />
+                  </label>
+                  <button type="button" class="btn btn-ghost" style="min-height:36px;font-size:12px;" id="clearPhotoBtn">Clear Angles</button>
+                </div>
+                <input type="url" id="prodImageUrl" placeholder="Or paste main image URL (https://...)" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prodSpecs">Key Specifications *</label>
+              <textarea id="prodSpecs" placeholder="AMD Ryzen 7 8845HS • RTX 4060 8GB • 16GB DDR5 • 1TB SSD" required></textarea>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="prodFeatured" />
+              <span>Show on Hero Showcase</span>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" id="prodDealZone" />
+              <span>Show in Deal Zone</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" id="saveProductBtn" style="width:100%;">Save Product</button>
+          </form>
+        </section>
+
+        <section class="list-card">
+          <div class="filter-bar">
+            <input type="search" id="searchProductsInput" placeholder="Search products, brands, subdivisions..." />
+            <select id="filterCatSelect"></select>
+          </div>
+          <div class="items-stack" id="studioProductList"></div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: CUSTOM BUILT COMPONENTS MANAGER -->
+      <div class="workspace" id="builderPartsView" style="display:none;">
+        <section class="editor-card">
+          <div class="editor-head">
+            <strong style="font-size:15px;" id="partFormTitle">+ Add PC Component</strong>
+            <button class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:12px;" id="resetPartFormBtn">Clear</button>
+          </div>
+
+          <form id="partForm" class="form-stack">
+            <input type="hidden" id="partDocId" />
+
+            <div class="row-2">
+              <div class="field">
+                <label for="partStage">Component Type *</label>
+                <select id="partStage">
+                  <option value="cpu">Processor (CPU)</option>
+                  <option value="mobo">Motherboard</option>
+                  <option value="gpu">Graphics Card (GPU)</option>
+                  <option value="ram">Memory (RAM)</option>
+                  <option value="storage">Storage (SSD)</option>
+                  <option value="psu">Power Supply (PSU)</option>
+                  <option value="cabinet">Cabinet (Case)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="partPrice">Price (₹) *</label>
+                <input type="number" id="partPrice" min="0" step="1" placeholder="47990" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="partName">Component Name *</label>
+              <input type="text" id="partName" placeholder="e.g. AMD Ryzen 7 9800X3D" required />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="partSocket">Socket / Spec Tag</label>
+                <input type="text" id="partSocket" placeholder="AM5 / LGA1700 / ATX" />
+              </div>
+              <div class="field">
+                <label for="partMemType">RAM Type (Optional)</label>
+                <select id="partMemType">
+                  <option value="">Any / N/A</option>
+                  <option value="DDR5">DDR5</option>
+                  <option value="DDR4">DDR4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="partTdp">Power Draw / PSU Wattage (W)</label>
+              <input type="number" id="partTdp" min="0" step="1" placeholder="120" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="savePartBtn" style="width:100%;">Save Component</button>
+          </form>
+        </section>
+
+        <section class="list-card">
+          <div class="filter-bar" style="justify-content:space-between;">
+            <div style="display:flex;gap:10px;flex:1;flex-wrap:wrap;">
+              <input type="search" id="searchPartsInput" placeholder="Search components..." />
+              <select id="filterPartStageSelect">
+                <option value="All">All Component Types</option>
+                <option value="cpu">Processor (CPU)</option>
+                <option value="mobo">Motherboard</option>
+                <option value="gpu">Graphics Card (GPU)</option>
+                <option value="ram">Memory (RAM)</option>
+                <option value="storage">Storage (SSD)</option>
+                <option value="psu">Power Supply (PSU)</option>
+                <option value="cabinet">Cabinet (Case)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-danger" id="clearAllPartsBtn">Clear All Custom Components</button>
+          </div>
+
+          <div class="parts-table-wrap">
+            <table class="parts-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Component Name</th>
+                  <th>Spec / Power</th>
+                  <th style="text-align:right;">Price</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studioPartsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      updateDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBeOE9XHyNdmc-u2Tdvewca12lvEzhXaRc",
+      authDomain: "techno-point-d24fc.firebaseapp.com",
+      projectId: "techno-point-d24fc",
+      storageBucket: "techno-point-d24fc.firebasestorage.app",
+      messagingSenderId: "1015975457808",
+      appId: "1:1015975457808:web:489cd226735dee6ff84695"
+    };
+
+    const ADMIN_EMAILS = [
+      "technopointghy@gmail.com",
+      "fahimulgoni999@gmail.com"
+    ];
+    const isAllowedAdmin = (user) =>
+      Boolean(user && user.email && ADMIN_EMAILS.includes(user.email.toLowerCase()));
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const fmt = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+
+    const CATEGORY_CATALOG = {
+      "Prebuilt PCs": { subs: ["Gaming Prebuilt PCs", "Creator & AI Workstations", "Home & Office PCs"], brands: ["Techno Point", "ASUS", "MSI", "Lenovo", "HP"] },
+      "Laptops": { subs: ["Gaming Laptops", "Creator & Thin Laptops", "Student & Business Laptops"], brands: ["ASUS", "Lenovo", "HP", "Acer", "Dell", "MSI"] },
+      "Processor (CPU)": { subs: ["Intel Core Ultra / 14th Gen", "AMD Ryzen 9000 / 7000", "AMD Ryzen 5000 Series"], brands: ["AMD", "Intel"] },
+      "Motherboard": { subs: ["AMD Chipsets (AM5 / AM4)", "Intel Chipsets (LGA 1851 / 1700)", "Overclocking & Workstation"], brands: ["ASUS", "MSI", "Gigabyte", "ASRock"] },
+      "Graphics Card (GPU)": { subs: ["NVIDIA RTX 50 Series", "NVIDIA RTX 40 Series", "AMD Radeon RX Series"], brands: ["NVIDIA", "ASUS", "MSI", "Gigabyte", "ZOTAC", "Sapphire"] },
+      "Memory (RAM)": { subs: ["DDR5 Desktop RAM", "DDR4 Desktop RAM", "Laptop SO-DIMM RAM", "Dual Channel Kits"], brands: ["Corsair", "G.Skill", "Kingston", "Crucial", "ADATA", "EVM"] },
+      "Storage (SSD & HDD)": { subs: ["Gen5 NVMe M.2 SSD", "Gen4 NVMe M.2 SSD", "SATA 2.5\" SSD", "Internal & External HDD"], brands: ["Samsung", "Crucial", "WD", "Kingston", "Seagate", "ADATA", "EVM"] },
+      "Power Supply (SMPS)": { subs: ["Fully Modular PSU", "Semi-Modular PSU", "80+ Gold / Platinum", "80+ Bronze"], brands: ["Corsair", "MSI", "DeepCool", "Cooler Master", "Antec", "ASUS"] },
+      "Cabinet & Cooling": { subs: ["Panoramic & ATX Mid-Tower", "Micro-ATX Cases", "Liquid AIO Coolers", "Air Coolers & ARGB Fans"], brands: ["Lian Li", "Corsair", "NZXT", "DeepCool", "Ant Esports", "Antec", "Cooler Master"] },
+      "Monitors & Peripherals": { subs: ["Gaming Monitors (144Hz–240Hz)", "Professional 4K Monitors", "Mechanical Keyboards & Mice", "Headsets & Webcams"], brands: ["LG", "Samsung", "BenQ", "ASUS", "MSI", "Logitech", "HyperX", "Ant Esports"] },
+      "Printers & Scanners": { subs: ["EcoTank & Ink Tank Printers", "Laser & Office Printers", "Document Scanners & Ink"], brands: ["Epson", "HP", "Canon", "Brother"] },
+      "CCTV & Networking": { subs: ["ColorVu & IP CCTV Kits", "Bullet & Dome Cameras", "DVR / NVR & Wi-Fi Routers"], brands: ["Hikvision", "CP Plus", "Dahua", "TP-Link", "D-Link"] }
+    };
+
+    const ALL_BRANDS = ["Acer", "ADATA", "AMD", "Ant Esports", "Antec", "ASRock", "ASUS", "BenQ", "Brother", "Canon", "Cooler Master", "Corsair", "CP Plus", "Crucial", "Dahua", "DeepCool", "Dell", "D-Link", "Epson", "EVM", "G.Skill", "Gigabyte", "Hikvision", "HP", "HyperX", "Intel", "Kingston", "Lenovo", "LG", "Lian Li", "Logitech", "MSI", "NVIDIA", "NZXT", "Samsung", "Sapphire", "Seagate", "Techno Point", "TP-Link", "WD", "ZOTAC"];
+
+    const STAGE_LABELS = { cpu: "Processor (CPU)", mobo: "Motherboard", gpu: "Graphics Card", ram: "Memory (RAM)", storage: "Storage (SSD)", psu: "Power Supply", cabinet: "Cabinet (Case)" };
+
+    const DEFAULT_PRODUCTS = [
+      { id: "rig-5090", name: "Techno Founders RTX 5090 Obsidian", category: "Prebuilt PCs", subCategory: "Gaming Prebuilt PCs", brand: "Techno Point", price: 349990, mrp: 389990, stock: 2, badge: "RTX 5090 FLAGSHIP", featured: true, dealZone: true, svgKey: "rigDark", imageUrl: "", galleryImages: [], specs: "Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe", variants: [] },
+      { id: "lap-rog-g16", name: "ASUS ROG Strix G16 (2026) RTX 4070", category: "Laptops", subCategory: "Gaming Laptops", brand: "ASUS", price: 139990, mrp: 158990, stock: 5, badge: "240HZ NEBULA", featured: true, dealZone: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "Intel Core i9-14900HX • RTX 4070 8GB • 16GB DDR5 • 1TB SSD", variants: [] },
+      { id: "lap-acer-nitro", name: "Acer Nitro V 16 RTX 4060 Gaming Laptop", category: "Laptops", subCategory: "Gaming Laptops", brand: "Acer", price: 82990, mrp: 96990, stock: 7, badge: "165HZ WUXGA", featured: true, dealZone: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "AMD Ryzen 7 8845HS • RTX 4060 8GB • 16GB DDR5 • 1TB Gen4 SSD", variants: [] },
+      { id: "ram-corsair-32d5", name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz", category: "Memory (RAM)", subCategory: "DDR5 Desktop RAM", brand: "Corsair", price: 10890, mrp: 13500, stock: 12, badge: "DDR5 EXPO", featured: false, dealZone: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "32GB Dual Channel Kit • 6000MT/s • Intel XMP & AMD EXPO Ready", variants: [] },
+      { id: "ssd-samsung-990", name: "Samsung 990 PRO 2TB PCIe Gen4 NVMe SSD", category: "Storage (SSD & HDD)", subCategory: "Gen4 NVMe M.2 SSD", brand: "Samsung", price: 16490, mrp: 21999, stock: 10, badge: "7450 MB/S", featured: false, dealZone: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "2TB M.2 2280 NVMe • Up to 7,450 MB/s Read • 5-Year Warranty", variants: [] },
+      { id: "prt-epson-l3250", name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers & Scanners", subCategory: "EcoTank & Ink Tank Printers", brand: "Epson", price: 14490, mrp: 17999, stock: 14, badge: "INK TANK", featured: false, dealZone: false, svgKey: "printer", imageUrl: "", galleryImages: [], specs: "Print, Scan, Copy • Wireless Direct • Ultra-Low 9 Paise/Page Cost", variants: [] },
+      { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Networking", subCategory: "ColorVu & IP CCTV Kits", brand: "Hikvision", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, dealZone: false, svgKey: "cctv", imageUrl: "", galleryImages: [], specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: [] }
+    ];
+
+    let products = [];
+    let parts = [];
+    let editingProdId = "";
+    let editingPartId = "";
+    let galleryAngles = [];
+    let unsubProducts = null;
+    let unsubParts = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("studioLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("studioEmail").value.trim();
+      const pass = document.getElementById("studioPassword").value;
+      const errEl = document.getElementById("studioLoginError");
+      const btn = document.getElementById("studioLoginBtn");
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        errEl.textContent = "Invalid credentials or unauthorized user.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unlock Catalog Studio";
+      }
+    });
+
+    document.getElementById("studioSignOutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      toast("Signed out");
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      const gate = document.getElementById("authGate");
+      const appWrap = document.getElementById("protectedStudioApp");
+      const errEl = document.getElementById("studioLoginError");
+
+      if (user && isAllowedAdmin(user)) {
+        errEl.textContent = "";
+        gate.style.display = "none";
+        appWrap.style.display = "block";
+        document.getElementById("syncStatusText").textContent = `Signed in: ${user.email}`;
+        startStudioListeners();
+      } else {
+        if (user) {
+          await signOut(auth);
+          errEl.textContent = "Access denied: This account does not have studio privileges.";
+        }
+        if (unsubProducts) { unsubProducts(); unsubProducts = null; }
+        if (unsubParts) { unsubParts(); unsubParts = null; }
+        products = [];
+        parts = [];
+        appWrap.style.display = "none";
+        gate.style.display = "flex";
+      }
+    });
+
+    function populateCategoryDropdowns(selectedCat = "Prebuilt PCs", selectedSub = "") {
+      const catSel = document.getElementById("prodCategory");
+      const subSel = document.getElementById("prodSubCategory");
+      const brandSel = document.getElementById("prodBrand");
+      const filterCatSel = document.getElementById("filterCatSelect");
+
+      if (!catSel.options.length) {
+        catSel.innerHTML = Object.keys(CATEGORY_CATALOG).map((c) => `<option value="${c}">${c}</option>`).join("");
+        filterCatSel.innerHTML = `<option value="All">All Categories</option>` + Object.keys(CATEGORY_CATALOG).map((c) => `<option value="${c}">${c}</option>`).join("");
+        brandSel.innerHTML = ALL_BRANDS.map((b) => `<option value="${b}">${b}</option>`).join("");
+      }
+
+      catSel.value = CATEGORY_CATALOG[selectedCat] ? selectedCat : "Prebuilt PCs";
+      const subs = CATEGORY_CATALOG[catSel.value].subs;
+      subSel.innerHTML = subs.map((s) => `<option value="${s}">${s}</option>`).join("");
+      if (selectedSub && subs.includes(selectedSub)) subSel.value = selectedSub;
+    }
+
+    document.getElementById("prodCategory").addEventListener("change", (e) => populateCategoryDropdowns(e.target.value));
+
+    function setModeTab(tab) {
+      document.getElementById("tabStoreProducts").classList.toggle("active", tab === "products");
+      document.getElementById("tabBuilderParts").classList.toggle("active", tab === "parts");
+      document.getElementById("storeProductsView").style.display = tab === "products" ? "grid" : "none";
+      document.getElementById("builderPartsView").style.display = tab === "parts" ? "grid" : "none";
+      renderKPIs();
+    }
+
+    function renderAnglesPreview() {
+      const row = document.getElementById("anglesPreviewRow");
+      const urlInput = document.getElementById("prodImageUrl").value.trim();
+      const combined = [...galleryAngles];
+      if (!combined.length && urlInput) combined.push(urlInput);
+
+      row.innerHTML = [0, 1, 2].map((idx) => {
+        const src = combined[idx];
+        return `<div class="angle-slot">${src ? `<img src="${src}" alt="Angle ${idx + 1}" />` : `<span>Angle ${idx + 1}</span>`}</div>`;
+      }).join("");
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 640;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/webp", 0.78));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetProdForm() {
+      editingProdId = "";
+      galleryAngles = [];
+      document.getElementById("productForm").reset();
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodStock").value = 5;
+      document.getElementById("prodFeatured").checked = false;
+      document.getElementById("prodDealZone").checked = false;
+      populateCategoryDropdowns("Prebuilt PCs");
+      document.getElementById("prodFormTitle").textContent = "+ Add Store Product";
+      document.getElementById("saveProductBtn").textContent = "Save Product";
+      renderAnglesPreview();
+      renderProductList();
+    }
+
+    function resetPartForm() {
+      editingPartId = "";
+      document.getElementById("partForm").reset();
+      document.getElementById("partDocId").value = "";
+      document.getElementById("partFormTitle").textContent = "+ Add PC Component";
+      document.getElementById("savePartBtn").textContent = "Save Component";
+      renderPartsList();
+    }
+
+    function renderKPIs() {
+      const lowStockCount = products.filter((p) => {
+        const st = Number(p.stock) || 0;
+        return st > 0 && st <= 2;
+      }).length;
+      const invValue = products.reduce((s, p) => s + (Number(p.price) || 0) * (Number(p.stock) || 0), 0);
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><span>Store Products</span><strong style="color:var(--red);">${products.length}</strong></div>
+        <div class="kpi-card"><span>Low Stock (≤ 2)</span><strong style="color:var(--amber);">${lowStockCount}</strong></div>
+        <div class="kpi-card"><span>Custom PC Components</span><strong style="color:var(--blue);">${parts.length}</strong></div>
+        <div class="kpi-card"><span>Inventory Value</span><strong style="color:var(--emerald);">${fmt(invValue)}</strong></div>
+      `;
+    }
+
+    function renderProductList() {
+      renderKPIs();
+      const q = document.getElementById("searchProductsInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCatSelect").value;
+      let list = [...products];
+      if (cat !== "All") list = list.filter((p) => p.category === cat);
+      if (q) {
+        list = list.filter((p) =>
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.specs || "").toLowerCase().includes(q) ||
+          (p.brand || "").toLowerCase().includes(q) ||
+          (p.subCategory || "").toLowerCase().includes(q)
+        );
+      }
+
+      const el = document.getElementById("studioProductList");
+      if (!list.length) {
+        el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);">No store products found. Click <strong>Seed Store Products</strong> or add a product.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map((p) => {
+        const stockVal = Number(p.stock) || 0;
+        const isLowStock = stockVal > 0 && stockVal <= 2;
+        const isOutStock = stockVal <= 0;
+        const angleCount = (p.imageUrl ? 1 : 0) + ((p.galleryImages && p.galleryImages.length) || 0);
+
+        return `
+          <article class="item-row ${isLowStock ? "low-stock" : ""} ${editingProdId === p.id ? "editing" : ""}">
+            <div class="item-main">
+              <div class="thumb">${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" />` : `<span>${(p.svgKey || "SVG").toUpperCase()}</span>`}</div>
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  ${p.brand ? `<span class="tag tag-feat">${p.brand}</span>` : ""}
+                  <span class="tag">${p.category}${p.subCategory ? " › " + p.subCategory : ""}</span>
+                  ${angleCount > 0 ? `<span class="tag">${angleCount} Angles</span>` : ""}
+                  ${p.featured ? `<span class="tag tag-feat">HERO</span>` : ""}
+                  ${p.dealZone ? `<span class="tag tag-deal">⚡ DEAL ZONE</span>` : ""}
+                  ${isLowStock ? `<span class="tag tag-low">⚠ LOW STOCK (${stockVal})</span>` : ""}
+                  ${isOutStock ? `<span class="tag tag-out">SOLD OUT</span>` : ""}
+                </div>
+                <div style="font-weight:800;font-size:14.5px;">${p.name}</div>
+                <div style="font-size:12px;color:var(--muted);">${p.specs}</div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                  <strong style="color:var(--red);font-size:14.5px;">${fmt(p.price)}</strong>
+                  <div class="stock-stepper">
+                    <button type="button" data-pact="stock" data-id="${p.id}" data-delta="-1">−</button>
+                    <span style="font-size:12px;font-weight:700;">Stock: ${stockVal}</span>
+                    <button type="button" data-pact="stock" data-id="${p.id}" data-delta="1">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost" data-pact="edit" data-id="${p.id}">Edit</button>
+              <button type="button" class="btn btn-danger" data-pact="delete" data-id="${p.id}">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPartsList() {
+      renderKPIs();
+      const q = document.getElementById("searchPartsInput").value.trim().toLowerCase();
+      const st = document.getElementById("filterPartStageSelect").value;
+      let list = [...parts];
+      if (st !== "All") list = list.filter((pt) => pt.stage === st);
+      if (q) list = list.filter((pt) => (pt.name || "").toLowerCase().includes(q) || (pt.socket || "").toLowerCase().includes(q));
+
+      const tbody = document.getElementById("studioPartsTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:28px;text-align:center;color:var(--muted);">No custom PC components listed. Add clean components on the left.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((pt) => {
+        const specs = [pt.socket, pt.memType, (pt.tdp || pt.watts) ? `${pt.tdp || pt.watts}W` : ""].filter(Boolean).join(" • ") || "—";
+        return `
+          <tr class="${editingPartId === pt.id ? "editing" : ""}">
+            <td><span class="tag tag-feat">${STAGE_LABELS[pt.stage] || pt.stage}</span></td>
+            <td style="font-weight:700;">${pt.name}</td>
+            <td style="color:var(--muted);font-size:12px;">${specs}</td>
+            <td style="text-align:right;font-weight:800;color:var(--red);white-space:nowrap;">${fmt(pt.price)}</td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button type="button" class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:12px;" data-ptact="edit" data-id="${pt.id}">Edit</button>
+              <button type="button" class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:12px;" data-ptact="delete" data-id="${pt.id}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    populateCategoryDropdowns("Prebuilt PCs");
+    renderAnglesPreview();
+
+    function startStudioListeners() {
+      if (unsubProducts) unsubProducts();
+      if (unsubParts) unsubParts();
+
+      unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+        products = snap.docs.map((d) => d.data()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        renderProductList();
+      }, (err) => {
+        toast("Firestore permission error: " + err.message);
+      });
+
+      unsubParts = onSnapshot(collection(db, "builder_parts"), (snap) => {
+        parts = snap.docs.map((d) => d.data()).sort((a, b) => (a.stage || "").localeCompare(b.stage || "") || (a.price || 0) - (b.price || 0));
+        renderPartsList();
+      });
+    }
+
+    document.getElementById("tabStoreProducts").addEventListener("click", () => setModeTab("products"));
+    document.getElementById("tabBuilderParts").addEventListener("click", () => setModeTab("parts"));
+
+    document.getElementById("photoFileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 3);
+      if (!files.length) return;
+      try {
+        galleryAngles = [];
+        for (const file of files) {
+          galleryAngles.push(await compressImageFile(file));
+        }
+        document.getElementById("prodImageUrl").value = "";
+        renderAnglesPreview();
+        toast(`Added ${galleryAngles.length} gallery angle${galleryAngles.length > 1 ? "s" : ""}`);
+      } catch (err) { toast("Could not load angle photo"); }
+    });
+
+    document.getElementById("prodImageUrl").addEventListener("input", () => renderAnglesPreview());
+    document.getElementById("clearPhotoBtn").addEventListener("click", () => {
+      galleryAngles = [];
+      document.getElementById("photoFileInput").value = "";
+      document.getElementById("prodImageUrl").value = "";
+      renderAnglesPreview();
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editingProdId || ("prod-" + Date.now());
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const subCategory = document.getElementById("prodSubCategory").value;
+      const brand = document.getElementById("prodBrand").value;
+      const urlVal = document.getElementById("prodImageUrl").value.trim();
+      const mainImg = galleryAngles[0] || urlVal || "";
+      const extraAngles = galleryAngles.slice(1);
+
+      const payload = {
+        id,
+        name,
+        category,
+        subCategory,
+        brand,
+        badge: document.getElementById("prodBadge").value.trim() || brand.toUpperCase(),
+        price: Math.max(1, Number(document.getElementById("prodPrice").value) || 0),
+        mrp: Math.max(0, Number(document.getElementById("prodMrp").value) || 0),
+        stock: Math.max(0, Number(document.getElementById("prodStock").value) || 0),
+        svgKey: document.getElementById("prodSvgKey").value,
+        imageUrl: mainImg,
+        galleryImages: extraAngles,
+        specs: document.getElementById("prodSpecs").value.trim(),
+        variants: [],
+        featured: document.getElementById("prodFeatured").checked,
+        dealZone: document.getElementById("prodDealZone").checked,
+        updatedAt: Date.now()
+      };
+      await setDoc(doc(db, "products", id), payload);
+      toast(editingProdId ? `Updated "${name}"` : `Saved "${name}"`);
+      resetProdForm();
+    });
+
+    document.getElementById("studioProductList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-pact]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+
+      if (btn.dataset.pact === "edit") {
+        editingProdId = prod.id;
+        document.getElementById("prodId").value = prod.id;
+        document.getElementById("prodName").value = prod.name || "";
+        populateCategoryDropdowns(prod.category || "Prebuilt PCs", prod.subCategory || "");
+        if (prod.brand) document.getElementById("prodBrand").value = prod.brand;
+        document.getElementById("prodBadge").value = prod.badge || "";
+        document.getElementById("prodPrice").value = prod.price || 0;
+        document.getElementById("prodMrp").value = prod.mrp || "";
+        document.getElementById("prodStock").value = prod.stock ?? 0;
+        document.getElementById("prodSvgKey").value = prod.svgKey || "rigDark";
+        document.getElementById("prodSpecs").value = prod.specs || "";
+        document.getElementById("prodFeatured").checked = Boolean(prod.featured);
+        document.getElementById("prodDealZone").checked = Boolean(prod.dealZone);
+
+        const combined = [];
+        if (prod.imageUrl) combined.push(prod.imageUrl);
+        if (Array.isArray(prod.galleryImages)) combined.push(...prod.galleryImages);
+        galleryAngles = combined.slice(0, 3);
+        document.getElementById("prodImageUrl").value = (prod.imageUrl && !prod.imageUrl.startsWith("data:")) ? prod.imageUrl : "";
+        renderAnglesPreview();
+
+        document.getElementById("prodFormTitle").textContent = `Editing: ${prod.name}`;
+        document.getElementById("saveProductBtn").textContent = "Update Product";
+        renderProductList();
+      } else if (btn.dataset.pact === "stock") {
+        const nextStock = Math.max(0, (Number(prod.stock) || 0) + Number(btn.dataset.delta));
+        await updateDoc(doc(db, "products", id), { stock: nextStock, updatedAt: Date.now() });
+      } else if (btn.dataset.pact === "delete") {
+        if (!confirm(`Delete "${prod.name}"?`)) return;
+        await deleteDoc(doc(db, "products", id));
+        if (editingProdId === id) resetProdForm();
+        toast(`Deleted "${prod.name}"`);
+      }
+    });
+
+    document.getElementById("partForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const stage = document.getElementById("partStage").value;
+      const id = editingPartId || (stage + "-" + Date.now());
+      const name = document.getElementById("partName").value.trim();
+      const wattsVal = Number(document.getElementById("partTdp").value) || 0;
+      const payload = {
+        id,
+        stage,
+        name,
+        price: Math.max(0, Number(document.getElementById("partPrice").value) || 0),
+        socket: document.getElementById("partSocket").value.trim(),
+        memType: document.getElementById("partMemType").value,
+        tdp: stage === "psu" ? 0 : wattsVal,
+        watts: stage === "psu" ? wattsVal : 0,
+        supportsAtx: true,
+        maxGpuLengthMm: 400,
+        pcieGen: 4,
+        updatedAt: Date.now()
+      };
+      await setDoc(doc(db, "builder_parts", id), payload);
+      toast(editingPartId ? `Updated "${name}"` : `Added "${name}"`);
+      resetPartForm();
+    });
+
+    document.getElementById("studioPartsTableBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-ptact]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const pt = parts.find((x) => x.id === id);
+      if (!pt) return;
+
+      if (btn.dataset.ptact === "edit") {
+        editingPartId = pt.id;
+        document.getElementById("partDocId").value = pt.id;
+        document.getElementById("partStage").value = pt.stage || "cpu";
+        document.getElementById("partName").value = pt.name || "";
+        document.getElementById("partPrice").value = pt.price || 0;
+        document.getElementById("partSocket").value = pt.socket || "";
+        document.getElementById("partMemType").value = pt.memType || "";
+        document.getElementById("partTdp").value = pt.stage === "psu" ? (pt.watts || "") : (pt.tdp || "");
+        document.getElementById("partFormTitle").textContent = `Editing: ${pt.name}`;
+        document.getElementById("savePartBtn").textContent = "Update Component";
+        renderPartsList();
+      } else if (btn.dataset.ptact === "delete") {
+        if (!confirm(`Delete "${pt.name}"?`)) return;
+        await deleteDoc(doc(db, "builder_parts", id));
+        if (editingPartId === id) resetPartForm();
+        toast("Component deleted");
+      }
+    });
+
+    document.getElementById("clearAllPartsBtn").addEventListener("click", async () => {
+      if (!parts.length) { toast("Custom components list is already empty"); return; }
+      if (!confirm(`Delete all ${parts.length} custom built components?`)) return;
+      for (const pt of parts) {
+        await deleteDoc(doc(db, "builder_parts", pt.id));
+      }
+      resetPartForm();
+      toast("All custom built components cleared");
+    });
+
+    document.getElementById("seedProductsBtn").addEventListener("click", async () => {
+      for (const item of DEFAULT_PRODUCTS) {
+        await setDoc(doc(db, "products", item.id), { ...item, updatedAt: Date.now() });
+      }
+      toast("Seeded store products");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const bundle = { products, builderParts: parts };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `technopoint-studio-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const prodArr = Array.isArray(parsed) ? parsed : (parsed.products || []);
+        const partArr = Array.isArray(parsed) ? [] : (parsed.builderParts || []);
+        for (const item of prodArr) {
+          if (item && item.id && item.name) await setDoc(doc(db, "products", item.id), { ...item, updatedAt: Date.now() });
+        }
+        for (const pt of partArr) {
+          if (pt && pt.id && pt.name && pt.stage) await setDoc(doc(db, "builder_parts", pt.id), { ...pt, updatedAt: Date.now() });
+        }
+        toast("Imported JSON data");
+      } catch (err) { toast("Import error: " + err.message); }
+    });
+
+    document.getElementById("resetProdFormBtn").addEventListener("click", resetProdForm);
+    document.getElementById("resetPartFormBtn").addEventListener("click", resetPartForm);
+    document.getElementById("searchProductsInput").addEventListener("input", renderProductList);
+    document.getElementById("filterCatSelect").addEventListener("change", renderProductList);
+    document.getElementById("searchPartsInput").addEventListener("input", renderPartsList);
+    document.getElementById("filterPartStageSelect").addEventListener("change", renderPartsList);
+  </script>
+</body>
+</html>
